@@ -4,9 +4,16 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Wallpaper World</title>
-  <meta name="google-site-verification" content="aTF88Ff8S-q-ticr1Xuy6v-qhCpc1RbAM4AMk_UQCFM" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Wallpaper World - عالم الخلفيات</title>
+
+  <meta name="theme-color" content="#101020">
+  <meta name="description" content="اكتشف أجمل الخلفيات لهاتفك وكمبيوترك">
+
+  <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./style.css">
+
 </head>
 
 <body>
@@ -56,7 +63,6 @@
         <button id="mobileBtn" disabled>
           📱 تحميل للهاتف
         </button>
-
         <button id="desktopBtn" disabled>
           💻 تحميل للكمبيوتر
         </button>
@@ -76,6 +82,14 @@
   </div>
 
   <script src="./script.js"></script>
-</body>
 
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+
+</body>
 </html>

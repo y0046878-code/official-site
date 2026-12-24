@@ -1,0 +1,279 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f5fc;
+  color: #29243c;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #7965dc, #d78bc9);
+  color: white;
+  padding: 55px 15px;
+  text-align: center;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #7965dc30;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 17px;
+}
+
+.search-box {
+  margin: 28px 0 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 17px;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  font-size: 16px;
+  outline: none;
+  background: white;
+}
+
+.search-box input:focus {
+  border-color: #7965dc;
+  box-shadow: 0 0 0 3px #7965dc20;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0 20px;
+  scrollbar-width: thin;
+}
+
+.categories button {
+  white-space: nowrap;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 19px;
+  background: white;
+  cursor: pointer;
+  color: #57469e;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.categories button:hover {
+  background: #eee9ff;
+}
+
+.categories button.active {
+  background: #7965dc;
+  color: white;
+}
+
+.gallery-section {
+  margin-top: 10px;
+}
+
+h2 {
+  margin-bottom: 5px;
+}
+
+.hint {
+  color: #888;
+  font-size: 14px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.wallpaper {
+  border: 3px solid transparent;
+  padding: 0;
+  border-radius: 17px;
+  overflow: hidden;
+  cursor: pointer;
+  background: white;
+  transition: .2s;
+  text-align: right;
+}
+
+.wallpaper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #0001;
+}
+
+.wallpaper.selected {
+  border-color: #7965dc;
+  box-shadow: 0 0 0 3px #7965dc25;
+}
+
+.wallpaper img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.wallpaper span {
+  display: block;
+  padding: 13px;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+.more {
+  display: block;
+  margin: 30px auto;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #7965dc;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.more:hover {
+  background: #614cc5;
+}
+
+.more:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.download {
+  margin-top: 35px;
+  padding: 25px;
+  text-align: center;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px #0001;
+}
+
+.preview {
+  max-width: 400px;
+  margin: 20px auto;
+  min-height: 180px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #f2effb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: #888;
+}
+
+.preview > span {
+  font-size: 40px;
+}
+
+.preview img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  display: block;
+}
+
+.download-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.download-buttons button {
+  border: none;
+  background: #7965dc;
+  color: white;
+  padding: 15px 22px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.download-buttons button:hover:not(:disabled) {
+  background: #614cc5;
+}
+
+.download-buttons button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+#status {
+  color: #888;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #999;
+}
+
+.credit {
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .app {
+    padding: 12px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .wallpaper img {
+    height: 160px;
+  }
+
+  .hero {
+    padding: 40px 12px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .download {
+    padding: 18px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .wallpaper img {
+    height: 210px;
+  }
+}
